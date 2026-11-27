@@ -1,6 +1,22 @@
 # Программ хангамжийн чанарын баталгаа ба туршилт - Лаб 11
 B232270105 - Б.Хан-Эрдэнэ
 <hr>
+java -version:
+```
+java version "23.0.2" 2025-01-21
+Java(TM) SE Runtime Environment (build 23.0.2+7-58)
+Java HotSpot(TM) 64-Bit Server VM (build 23.0.2+7-58, mixed mode, sharing)
+```
+
+mvn -version:
+```
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: C:\Program Files\apache-maven-3.9.9
+Java version: 23.0.2, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-23
+Default locale: en_US, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+```
+<hr>
 
 ## Эхний хэмжилт
 
@@ -59,3 +75,28 @@ B2:
 >> Line Coverage (for mutated classes only): 25/25 (100%)
 >> Generated 63 mutations Killed 63 (100%)
 ```
+
+## Хэсэг C
+
+`gpa >= 3.8`-г `gpa > 3.8` болгоход 1 тест унав.
+
+Унасан тест: scholarship_returnsCorrectlyForBoundaryCases
+Алдааны мөрийн тоо: ScholarshipcalculatorTest:100
+
+### Equivalent мутант
+
+Эх код:
+```java
+default:
+    break;
+```
+
+Мутант:
+```java
+case "F":
+    break;
+default:
+    break;
+```
+
+gpa()-д letterGrade() буцааж болох утгуудыг case-ээр бүрэн авч байгаа тул "F"-ийг шинэ case-аар тодорхойлох нь өмнөх default: break-тэй утгаараа ижил. Энэ мутант нь тестүүдийг унагаахад хүргэдэггүй.
