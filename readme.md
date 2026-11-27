@@ -53,3 +53,9 @@ B1:
 >> Line Coverage (for mutated classes only): 25/25 (100%)
 >> Generated 63 mutations Killed 45 (71%)
 ```
+
+B2:
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 63 (100%)
+```

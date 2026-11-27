@@ -21,12 +21,26 @@ class ScholarshipCalculatorTest {
     // ---- letterGrade: бүх салааг дайрдаг, гэхдээ юу ч нарийн шалгадаггүй ----
 
     @Test
-    void letterGrade_returnsSomethingForAllRanges() {
+    void letterGrade_returnsCorrectlyForAllRanges() {
         assertEquals("A", calc.letterGrade(95));
         assertEquals("B", calc.letterGrade(85));
         assertEquals("C", calc.letterGrade(75));
         assertEquals("D", calc.letterGrade(65));
         assertEquals("F", calc.letterGrade(30));
+    }
+
+    @Test 
+    void letterGrade_returnsCorrectlyForBoundaryCases() {
+        assertEquals("A", calc.letterGrade(100));
+        assertEquals("A", calc.letterGrade(90));
+        assertEquals("B", calc.letterGrade(89.99));
+        assertEquals("B", calc.letterGrade(80));
+        assertEquals("C", calc.letterGrade(79.99));
+        assertEquals("C", calc.letterGrade(70));
+        assertEquals("D", calc.letterGrade(69.99));
+        assertEquals("D", calc.letterGrade(60));
+        assertEquals("F", calc.letterGrade(59.99));
+        assertEquals("F", calc.letterGrade(0));
     }
 
     @Test
@@ -38,7 +52,7 @@ class ScholarshipCalculatorTest {
     // ---- gpa: давталт, switch-ийн бүх салаа — гэхдээ зөвхөн муж шалгана ----
 
     @Test
-    void gpa_isAlwaysInRange() {
+    void gpa_returnsCorrectly() {
         double g1 = calc.gpa(new double[]{95, 85});
         double g2 = calc.gpa(new double[]{75, 65});
         double g3 = calc.gpa(new double[]{40});
@@ -47,6 +61,11 @@ class ScholarshipCalculatorTest {
         assertEquals(0.0d, g3);
         // assertTrue(g2 >= 0 && g2 <= 4);
         // assertTrue(g3 >= 0 && g3 <= 4);
+    }
+
+    @Test 
+    void gpa_calculatesCorrectlyForAllLetterGrades() {
+        assertEquals(2.0d, calc.gpa(new double[]{90, 80, 70, 60, 50})); 
     }
 
     @Test
@@ -58,7 +77,7 @@ class ScholarshipCalculatorTest {
     // ---- scholarship: бүх дүрмийн салаа — гэхдээ зөвхөн муж шалгана ----
 
     @Test
-    void scholarship_isAlwaysValidPercent() {
+    void scholarship_returnsCorrectlyForAllRanges() {
         int s1 = calc.scholarship(3.9, 16, false);
         int s2 = calc.scholarship(3.5, 13, false);
         int s3 = calc.scholarship(3.1, 5, false);
@@ -76,9 +95,29 @@ class ScholarshipCalculatorTest {
         // assertTrue(s5 >= 0 && s5 <= 100);
     }
 
+    @Test 
+    void scholarship_returnsCorrectlyForBoundaryCases() {
+        assertEquals(100, calc.scholarship(3.8, 15, false));
+        assertEquals(70, calc.scholarship(3.4, 12, false));
+        assertEquals(50, calc.scholarship(3.0, 10, false));
+
+        //independant gpa and credit boundary testing
+        assertEquals(70, calc.scholarship(3.7, 15, false));
+        assertEquals(70, calc.scholarship(3.9, 14, false));
+
+        assertEquals(50, calc.scholarship(3.3, 12, false));
+        assertEquals(50, calc.scholarship(3.5, 11, false));
+        
+        //input boundaries
+        assertEquals(100, calc.scholarship(4.0, 15, false));
+        assertEquals(0, calc.scholarship(0.0, 5, false));
+        assertEquals(0, calc.scholarship(2.0, 0, false));
+    }
+
     @Test
     void scholarship_invalidInputs_throw() {
         assertThrows(IllegalArgumentException.class, () -> calc.scholarship(4.1, 10, false));
         assertThrows(IllegalArgumentException.class, () -> calc.scholarship(3.0, -1, false));
+        assertThrows(IllegalArgumentException.class, () -> calc.scholarship(-0.1, 15, false));
     }
 }
