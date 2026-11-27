@@ -39,3 +39,17 @@ Line coverage нь нийт ажилласан кодыг илэрхийлнэ. 
 - replaced double return with 0.0d: үргэлж 0.0 буцаахад алдаа олоогүй тул тест дутуу
 - replaced int return with 0: үргэлж 0 буцаахад алдаа олоогүй тул тест дутуу
 - removed equality check - true/false: утга харьцуулалтад үргэлж true, эсвэл false утга буцаахад алдаа олоогүй тул тест дутуу
+
+## Хэсэг B
+
+Эхлэл:
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 17 (27%)
+```
+
+B1:
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 45 (71%)
+```
