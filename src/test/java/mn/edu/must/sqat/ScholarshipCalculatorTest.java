@@ -18,7 +18,6 @@ class ScholarshipCalculatorTest {
     @BeforeEach
     void setUp() { calc = new ScholarshipCalculator(); }
 
-    // ---- letterGrade: бүх салааг дайрдаг, гэхдээ юу ч нарийн шалгадаггүй ----
 
     @Test
     void letterGrade_returnsCorrectlyForAllRanges() {
@@ -49,7 +48,6 @@ class ScholarshipCalculatorTest {
         assertThrows(IllegalArgumentException.class, () -> calc.letterGrade(101));
     }
 
-    // ---- gpa: давталт, switch-ийн бүх салаа — гэхдээ зөвхөн муж шалгана ----
 
     @Test
     void gpa_returnsCorrectly() {
@@ -73,8 +71,6 @@ class ScholarshipCalculatorTest {
         assertThrows(IllegalArgumentException.class, () -> calc.gpa(null));
         assertThrows(IllegalArgumentException.class, () -> calc.gpa(new double[]{}));
     }
-
-    // ---- scholarship: бүх дүрмийн салаа — гэхдээ зөвхөн муж шалгана ----
 
     @Test
     void scholarship_returnsCorrectlyForAllRanges() {
