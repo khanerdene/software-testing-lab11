@@ -11,4 +11,31 @@ B232270105 - Б.Хан-Эрдэнэ
 
 Line coverage нь нийт ажилласан кодыг илэрхийлнэ. Mutation coverage нь нийт үүсгэсэн мутантуудаас хэд нь тестүүд алдааг олж, мутантыг алсан хувыг илэрхийлнэ.
 
-<hr>
+## Хэсэг A
+
+|Мөр|Мутаци|Ангилал|Арга Хэмжээ|
+|---|------|-------|-----------|
+|20|`changed conditional boundary`|Тест дутуу, хилийн утга|Зааг утгын тест, аssertion нэмнэ, `-1`, `0`, `100`, `101` утгуудыг тус тусад нь шалгана|
+|23|`replaced return value with ""`<br>`changed conditional boundary`<br>`removed conditional - true/false`|Тест дутуу, Буцаах утга / салаа / хилийн утга|Зааг утгын тест, аssertion нэмнэ, 90 → `"A"`; 89.99 → `"B"`-ийг баталгаажуулна|
+|24|`changed conditional boundary`<br>`removed conditional - true/false`<br>`replaced return value with ""`|Тест дутуу, Буцаах утга / салаа / хилийн утга|Зааг утгын тест, аssertion нэмнэ, 80 → `"B"`; 79.99 → `"C"`-ийг баталгаажуулна|
+|25|`changed conditional boundary`<br>`removed conditional - true/false`<br>`replaced return value with ""`|Тест дутуу, Буцаах утга / салаа / хилийн утга|Зааг утгын тест, аssertion нэмнэ,70 → `"C"`; 69.99 → `"D"`-ийг баталгаажуулна|
+|26|`changed conditional boundary`<br>`removed conditional - true/false`<br>`replaced return value with ""`|Тест дутуу, Буцаах утга / салаа / хилийн утга|Зааг утгын тест, аssertion нэмнэ,60 → `"D"`; 59.99 → `"F"`-ийг баталгаажуулна|
+|27|`replaced return value with ""`|Тест дутуу, Буцаах утга|Assertion нэмнэ, 0 болон 59.99 оноонд `"F"` буцаахыг шалгана|
+|36|`Changed switch default to be first case`|Тест дутуу, Switch урсгал|Assertion нэмнэ, Анхдагч/тодорхойгүй оноон дахь GPA-г бүх дүнгийн хослолтоор шалгана|
+|38|`Replaced double addition with subtraction`|Тест дутуу, Арифметик|Assertion нэмнэ, `B` үнэлгээний 3 оноог нь зөв нэмж тооцохыг шалгана|
+|40|`Replaced double addition with subtraction`|Тест дутуу, Арифметик|Assertion нэмнэ, `D` үнэлгээний 1 оноог нь зөв нэмж тооцохыг шалгана|
+|44|`replaced double return with 0.0d`|Тест дутуу, Буцаах утга|Assertion нэмнэ, голчийн хуваалт/дундаж утгыг тодорхой жишээнүүдээр шалгана|
+|48|`changed conditional boundary`<br>`removed conditional - true/false`|Тест дутуу, Оролтын хязгаар / салаа|Зааг утгын тест, аssertion нэмнэ, `gpa = -0.01`, `gpa = 4.01`, `credits = -1`-д exception үүсэх, `0` ба `4`-ийг зөвшөөрөхийг шалгана|
+|51|`removed equality check - true/false`|Тест дутуу, Сахилгын төлөвийн салаа|Assertion нэмнэ, `hasViolation=true` үед үргэлж 0, `false` үед энгийн дүрмээр тэтгэлэг олгохыг шалгана|
+|52|`replaced int return with 0`<br>`changed conditional boundary`<br>`removed conditional - true/false`|Тест дутуу, Буцаах утга / хязгаар / салаа|Зааг утгын тест, аssertion нэмнэ, `(3.8,15)` = 100 ба нэг нэгж буурах/бадаг тохиолдлуудыг шалгана|
+|53|`replaced int return with 0`<br>`changed conditional boundary`<br>`removed conditional - true/false`|Тест дутуу, Буцаах утга / хязгаар / салаа|Зааг утгын тест, аssertion нэмнэ, `(3.4,12)` = 70 ба хязгаарын өмнөх утгуудыг шалгана|
+|54|`replaced int return with 0`<br>`changed conditional boundary`<br>`removed conditional - true/false`|Тест дутуу, Буцаах утга / хязгаар / салаа|Зааг утгын тест, аssertion нэмнэ, `(3.0,11)` = 50 ба 3.0-аас доош утгууд 0 болохыг шалгана|
+
+- changed conditional boundary: хилийн утгад өөрчлөлт гарсныг олоогүй тул тест дутуу
+- replaced return value with "": хоосон утга гаргахыг олоогүй учраас тест дутуу
+- removed conditional - true/false: үргэлж true, эсвэл false утга буцаахад алдаа олоогүй тул тест дутуу
+- Changed switch default to be first case: switch илэрхийлэлд хамгийн эхний утгыг үргэлж буцаах үед алдаа олоогүй тул тест дутуу
+- Replaced double addition with subtraction: нэмэх үйлдлийг хасах үйлдлээр орлуулахад алдаа олоогүй тул тест дутуу
+- replaced double return with 0.0d: үргэлж 0.0 буцаахад алдаа олоогүй тул тест дутуу
+- replaced int return with 0: үргэлж 0 буцаахад алдаа олоогүй тул тест дутуу
+- removed equality check - true/false: утга харьцуулалтад үргэлж true, эсвэл false утга буцаахад алдаа олоогүй тул тест дутуу
